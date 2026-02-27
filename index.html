@@ -1,0 +1,2037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yatra by Turtle Steps – Journey Slow. Discover Deep.</title>
+  <meta name="description" content="Yatra by Turtle Steps — Slow, mindful exploration of Sri Lanka's hidden places. Cinematic travel storytelling." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================
+       CSS CUSTOM PROPERTIES & RESET
+       ============================================ */
+    :root {
+      --jungle-green: #1a3c2a;
+      --jungle-green-light: #2a5c3f;
+      --ocean-blue: #1b4965;
+      --ocean-blue-light: #2d6f8e;
+      --terracotta: #b85c38;
+      --terracotta-light: #d4805e;
+      --golden-sunset: #d4a843;
+      --golden-accent: #e8c35a;
+      --sand-beige: #f5f0e8;
+      --sand-dark: #e8dfd2;
+      --warm-cream: #faf7f2;
+      --earth-dark: #1a1612;
+      --earth-brown: #2c2420;
+      --text-dark: #1e1a16;
+      --text-body: #3d352e;
+      --text-muted: #7a6e62;
+      --text-light: #c4b8a8;
+      --white: #ffffff;
+      --overlay-dark: rgba(18, 14, 10, 0.65);
+      --overlay-light: rgba(18, 14, 10, 0.35);
+
+      --font-heading: 'DM Serif Display', Georgia, serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 24px;
+      --radius-xl: 32px;
+
+      --shadow-soft: 0 4px 24px rgba(26, 22, 18, 0.08);
+      --shadow-md: 0 8px 32px rgba(26, 22, 18, 0.12);
+      --shadow-lg: 0 16px 48px rgba(26, 22, 18, 0.16);
+      --shadow-card: 0 6px 28px rgba(26, 22, 18, 0.1);
+
+      --transition-smooth: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      --transition-fast: 0.25s ease;
+    }
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text-body);
+      background-color: var(--warm-cream);
+      line-height: 1.7;
+      font-weight: 400;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Subtle paper-grain texture overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: var(--font-heading);
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--text-dark);
+    }
+
+    /* ============================================
+       UTILITY & ANIMATION CLASSES
+       ============================================ */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .section-pad {
+      padding: 80px 0;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fade-in-left {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-in-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .fade-in-right {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-in-right.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .section-label {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--jungle-green);
+      margin-bottom: 20px;
+    }
+
+    .section-desc {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      line-height: 1.8;
+    }
+
+    /* ============================================
+       NAVBAR – Glassmorphism Sticky
+       ============================================ */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 14px 0;
+      transition: background var(--transition-smooth), box-shadow var(--transition-smooth), padding var(--transition-fast);
+    }
+
+    .navbar.scrolled {
+      background: rgba(250, 247, 242, 0.78);
+      backdrop-filter: blur(20px) saturate(1.4);
+      -webkit-backdrop-filter: blur(20px) saturate(1.4);
+      box-shadow: 0 1px 24px rgba(26, 22, 18, 0.08);
+      padding: 10px 0;
+    }
+
+    .navbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 1001;
+    }
+
+    .nav-brand-icon {
+      width: 38px;
+      height: 38px;
+      background: var(--jungle-green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      color: var(--golden-accent);
+      flex-shrink: 0;
+    }
+
+    .nav-brand-text {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      color: var(--white);
+      transition: color var(--transition-smooth);
+    }
+
+    .nav-brand-text span {
+      color: var(--golden-accent);
+      transition: color var(--transition-smooth);
+    }
+
+    .navbar.scrolled .nav-brand-text {
+      color: var(--jungle-green);
+    }
+
+    .navbar.scrolled .nav-brand-text span {
+      color: var(--terracotta);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.85);
+      letter-spacing: 0.3px;
+      position: relative;
+      transition: color var(--transition-smooth);
+    }
+
+    .navbar.scrolled .nav-links a {
+      color: var(--text-body);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--golden-accent);
+      border-radius: 2px;
+      transition: width var(--transition-smooth), background var(--transition-smooth);
+    }
+
+    .navbar.scrolled .nav-links a::after {
+      background: var(--terracotta);
+    }
+
+    .nav-links a:hover {
+      color: var(--golden-accent);
+    }
+
+    .navbar.scrolled .nav-links a:hover {
+      color: var(--terracotta);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      background: rgba(255, 255, 255, 0.15) !important;
+      color: var(--white) !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      padding: 8px 20px;
+      border-radius: 100px;
+      font-size: 0.85rem !important;
+      font-weight: 500 !important;
+      transition: background var(--transition-smooth), transform var(--transition-fast), color var(--transition-smooth), border-color var(--transition-smooth) !important;
+    }
+
+    .navbar.scrolled .nav-cta {
+      background: var(--jungle-green) !important;
+      color: var(--warm-cream) !important;
+      border-color: var(--jungle-green) !important;
+    }
+
+    .nav-cta::after {
+      display: none !important;
+    }
+
+    .nav-cta:hover {
+      background: rgba(255, 255, 255, 0.25) !important;
+      color: var(--white) !important;
+      transform: translateY(-1px);
+    }
+
+    .navbar.scrolled .nav-cta:hover {
+      background: var(--jungle-green-light) !important;
+      color: var(--warm-cream) !important;
+    }
+
+    /* Hamburger Menu */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      z-index: 1001;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: var(--transition-smooth);
+      transform-origin: center;
+    }
+
+    .navbar.scrolled .hamburger span {
+      background: var(--text-dark);
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -5px);
+    }
+
+    /* Mobile Nav */
+    @media (max-width: 768px) {
+      .hamburger {
+        display: flex;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        max-width: 320px;
+        height: 100vh;
+        background: rgba(250, 247, 242, 0.96);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        flex-direction: column;
+        justify-content: center;
+        gap: 28px;
+        padding: 40px;
+        transition: right var(--transition-smooth);
+        box-shadow: -8px 0 40px rgba(0,0,0,0.1);
+      }
+
+      .nav-links.open {
+        right: 0;
+      }
+
+      .nav-links a {
+        font-size: 1.1rem;
+      }
+
+      .mobile-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.3);
+        z-index: 999;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity var(--transition-smooth);
+      }
+
+      .mobile-overlay.active {
+        opacity: 1;
+        pointer-events: all;
+      }
+    }
+
+    /* ============================================
+       HERO SECTION
+       ============================================ */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: var(--earth-dark);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg,
+          rgba(18, 14, 10, 0.3) 0%,
+          rgba(18, 14, 10, 0.15) 40%,
+          rgba(18, 14, 10, 0.5) 100%
+        ),
+        linear-gradient(135deg,
+          #1a3c2a 0%,
+          #1b4965 30%,
+          #2a5c3f 50%,
+          #1a3c2a 70%,
+          #b85c38 100%
+        );
+      background-size: cover;
+      animation: heroShift 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes heroShift {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.06); }
+    }
+
+    /* Simulated cinematic image placeholder */
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 30% 50%, rgba(42, 92, 63, 0.5) 0%, transparent 60%),
+        radial-gradient(ellipse at 70% 30%, rgba(27, 73, 101, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 80%, rgba(184, 92, 56, 0.3) 0%, transparent 50%);
+      opacity: 0.8;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 20px;
+      max-width: 900px;
+    }
+
+    .hero-tagline {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--golden-accent);
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.3s forwards;
+    }
+
+    .hero h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(2.5rem, 8vw, 5.5rem);
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.6s forwards;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--golden-accent);
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: rgba(255, 255, 255, 0.75);
+      max-width: 560px;
+      margin: 0 auto 40px;
+      line-height: 1.8;
+      font-weight: 300;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.9s forwards;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 1s ease 1.2s forwards;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      border-radius: 100px;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      transition: all var(--transition-smooth);
+    }
+
+    .btn-primary {
+      background: var(--terracotta);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: var(--terracotta-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(184, 92, 56, 0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--white);
+      background: rgba(255, 255, 255, 0.08);
+      transform: translateY(-2px);
+    }
+
+    /* Scroll indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      animation: fadeUp 1s ease 1.6s forwards;
+    }
+
+    .scroll-indicator span {
+      font-size: 0.68rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.5);
+      font-weight: 500;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+      animation: scrollPulse 2s ease infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 1; transform: scaleY(1); }
+      50% { opacity: 0.4; transform: scaleY(0.6); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============================================
+       ABOUT SECTION
+       ============================================ */
+    .about {
+      background: var(--warm-cream);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-image {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      background: linear-gradient(160deg, var(--jungle-green) 0%, var(--ocean-blue) 100%);
+    }
+
+    .about-image::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 40% 60%, rgba(212, 168, 67, 0.3), transparent 50%),
+        radial-gradient(circle at 70% 30%, rgba(255,255,255,0.05), transparent 40%);
+    }
+
+    .about-image-label {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      background: rgba(0,0,0,0.4);
+      backdrop-filter: blur(12px);
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      color: rgba(255,255,255,0.8);
+      font-size: 0.78rem;
+      letter-spacing: 0.5px;
+    }
+
+    .about-text {
+      padding: 20px 0;
+    }
+
+    .about-text p {
+      margin-bottom: 20px;
+      color: var(--text-body);
+      font-size: 1.02rem;
+    }
+
+    .about-values {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .about-value {
+      padding: 20px;
+      background: var(--sand-beige);
+      border-radius: var(--radius-md);
+      transition: transform var(--transition-fast);
+    }
+
+    .about-value:hover {
+      transform: translateY(-2px);
+    }
+
+    .about-value-icon {
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+    }
+
+    .about-value h4 {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      color: var(--jungle-green);
+      margin-bottom: 4px;
+    }
+
+    .about-value p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 0;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 768px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .about-image {
+        aspect-ratio: 16 / 10;
+      }
+
+      .about-values {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ============================================
+       FEATURED JOURNEYS
+       ============================================ */
+    .journeys {
+      background: var(--sand-beige);
+    }
+
+    .journeys-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .journeys-header .section-desc {
+      margin: 0 auto;
+    }
+
+    .journeys-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .journey-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+      cursor: pointer;
+    }
+
+    .journey-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .journey-thumb {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+    }
+
+    .journey-thumb-bg {
+      width: 100%;
+      height: 100%;
+      transition: transform var(--transition-smooth);
+    }
+
+    .journey-card:hover .journey-thumb-bg {
+      transform: scale(1.06);
+    }
+
+    /* Each card gets a unique gradient to simulate different images */
+    .journey-thumb-bg.knuckles {
+      background: linear-gradient(135deg, #2d5a3d 0%, #5a8a6e 40%, #d4a843 100%);
+    }
+    .journey-thumb-bg.temple {
+      background: linear-gradient(135deg, #8b6914 0%, #c49a3c 50%, #3d2c1a 100%);
+    }
+    .journey-thumb-bg.sinharaja {
+      background: linear-gradient(135deg, #1a4a2a 0%, #2d8a5a 50%, #1a3a4a 100%);
+    }
+    .journey-thumb-bg.coast {
+      background: linear-gradient(135deg, #1b4965 0%, #3d8ab5 50%, #d4a843 100%);
+    }
+    .journey-thumb-bg.tea {
+      background: linear-gradient(135deg, #3a6b3a 0%, #7ab87a 50%, #c4c4a4 100%);
+    }
+    .journey-thumb-bg.rural {
+      background: linear-gradient(135deg, #8b5e3c 0%, #c49a6c 50%, #3d6b3d 100%);
+    }
+
+    .journey-thumb-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 50%;
+      background: linear-gradient(to top, rgba(0,0,0,0.55), transparent);
+    }
+
+    .journey-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(0,0,0,0.35);
+      backdrop-filter: blur(10px);
+      padding: 5px 14px;
+      border-radius: 100px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--golden-accent);
+    }
+
+    .journey-play {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.8);
+      width: 52px;
+      height: 52px;
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(8px);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity var(--transition-smooth), transform var(--transition-smooth);
+    }
+
+    .journey-play::after {
+      content: '';
+      display: block;
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 8px 0 8px 14px;
+      border-color: transparent transparent transparent white;
+      margin-left: 3px;
+    }
+
+    .journey-card:hover .journey-play {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .journey-info {
+      padding: 22px 24px 24px;
+    }
+
+    .journey-location {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+
+    .journey-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .journey-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--terracotta);
+      transition: gap var(--transition-fast);
+    }
+
+    .journey-link:hover {
+      gap: 10px;
+    }
+
+    .journey-link svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+    }
+
+    @media (max-width: 1024px) {
+      .journeys-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .journeys-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+    }
+
+    /* ============================================
+       EXPLORE BY MOOD
+       ============================================ */
+    .mood {
+      background: var(--warm-cream);
+    }
+
+    .mood-header {
+      margin-bottom: 40px;
+    }
+
+    .mood-scroll {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      padding-bottom: 20px;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .mood-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mood-card {
+      flex: 0 0 220px;
+      scroll-snap-align: start;
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 3 / 4;
+      cursor: pointer;
+      transition: transform var(--transition-smooth);
+    }
+
+    .mood-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .mood-card-bg {
+      position: absolute;
+      inset: 0;
+    }
+
+    .mood-card-bg.mountain {
+      background: linear-gradient(to bottom, #3a6b5a, #1a3c2a);
+    }
+    .mood-card-bg.waterfall {
+      background: linear-gradient(to bottom, #1b6a65, #0a3530);
+    }
+    .mood-card-bg.coastal {
+      background: linear-gradient(to bottom, #1b4965, #2d6f8e);
+    }
+    .mood-card-bg.village {
+      background: linear-gradient(to bottom, #8b6914, #5a4512);
+    }
+    .mood-card-bg.sacred {
+      background: linear-gradient(to bottom, #6b3a6b, #3a1a3a);
+    }
+    .mood-card-bg.roads {
+      background: linear-gradient(to bottom, #7a5a3a, #3d2c1a);
+    }
+
+    .mood-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, transparent 50%);
+    }
+
+    .mood-card-content {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      right: 20px;
+      z-index: 1;
+    }
+
+    .mood-card-icon {
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+    }
+
+    .mood-card h4 {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    .mood-card p {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.6);
+    }
+
+    @media (min-width: 1024px) {
+      .mood-scroll {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 20px;
+        overflow-x: visible;
+      }
+
+      .mood-card {
+        flex: unset;
+      }
+    }
+
+    /* ============================================
+       CINEMATIC QUOTE
+       ============================================ */
+    .quote-section {
+      position: relative;
+      min-height: 60vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .quote-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, #1a3c2a 0%, #1b4965 50%, #2c2420 100%);
+    }
+
+    .quote-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.35);
+    }
+
+    .quote-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 60px 20px;
+      max-width: 800px;
+    }
+
+    .quote-mark {
+      font-family: var(--font-heading);
+      font-size: 5rem;
+      color: var(--golden-accent);
+      opacity: 0.4;
+      line-height: 1;
+      margin-bottom: -20px;
+    }
+
+    .quote-text {
+      font-family: var(--font-heading);
+      font-size: clamp(1.5rem, 4vw, 2.6rem);
+      color: var(--white);
+      font-style: italic;
+      line-height: 1.4;
+      margin-bottom: 24px;
+    }
+
+    .quote-author {
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* ============================================
+       YOUTUBE SECTION
+       ============================================ */
+    .youtube {
+      background: var(--sand-beige);
+    }
+
+    .youtube-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .youtube-header .section-desc {
+      margin: 0 auto;
+    }
+
+    .youtube-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .youtube-card {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--white);
+      box-shadow: var(--shadow-soft);
+      transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+    }
+
+    .youtube-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .youtube-embed {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: var(--earth-dark);
+      overflow: hidden;
+    }
+
+    .youtube-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .yt-play-btn {
+      width: 60px;
+      height: 42px;
+      background: #ff0000;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--transition-fast), background var(--transition-fast);
+    }
+
+    .youtube-card:hover .yt-play-btn {
+      transform: scale(1.1);
+      background: #cc0000;
+    }
+
+    .yt-play-btn::after {
+      content: '';
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 8px 0 8px 14px;
+      border-color: transparent transparent transparent white;
+      margin-left: 2px;
+    }
+
+    .youtube-placeholder span {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* Different background colors per placeholder */
+    .youtube-embed.yt1 { background: linear-gradient(135deg, #1a3c2a, #2a5c3f); }
+    .youtube-embed.yt2 { background: linear-gradient(135deg, #1b4965, #2d6f8e); }
+    .youtube-embed.yt3 { background: linear-gradient(135deg, #8b5e3c, #b85c38); }
+    .youtube-embed.yt4 { background: linear-gradient(135deg, #3a6b3a, #5a9a5a); }
+    .youtube-embed.yt5 { background: linear-gradient(135deg, #6b3a6b, #8b5a8b); }
+    .youtube-embed.yt6 { background: linear-gradient(135deg, #5a4a12, #8b7a2a); }
+
+    .youtube-info {
+      padding: 16px 20px;
+    }
+
+    .youtube-info h4 {
+      font-family: var(--font-heading);
+      font-size: 0.98rem;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+
+    .youtube-info p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 1024px) {
+      .youtube-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .youtube-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ============================================
+       JOIN THE JOURNEY
+       ============================================ */
+    .join {
+      background: var(--warm-cream);
+    }
+
+    .join-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .join-inner .section-title {
+      margin-bottom: 12px;
+    }
+
+    .join-inner .section-desc {
+      margin: 0 auto 36px;
+      text-align: center;
+    }
+
+    .join-form {
+      display: flex;
+      gap: 12px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .join-form input {
+      flex: 1;
+      padding: 14px 20px;
+      border: 1.5px solid var(--sand-dark);
+      border-radius: 100px;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      background: var(--white);
+      color: var(--text-dark);
+      outline: none;
+      transition: border-color var(--transition-fast);
+    }
+
+    .join-form input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .join-form input:focus {
+      border-color: var(--terracotta);
+    }
+
+    .join-form button {
+      padding: 14px 28px;
+      background: var(--terracotta);
+      color: var(--white);
+      border: none;
+      border-radius: 100px;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .join-form button:hover {
+      background: var(--terracotta-light);
+      transform: translateY(-1px);
+    }
+
+    .join-note {
+      margin-top: 16px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 500px) {
+      .join-form {
+        flex-direction: column;
+      }
+
+      .join-form button {
+        width: 100%;
+      }
+    }
+
+    /* ============================================
+       COMMUNITY / SOCIAL
+       ============================================ */
+    .community {
+      background: var(--sand-beige);
+      text-align: center;
+    }
+
+    .community .section-desc {
+      margin: 0 auto 32px;
+      text-align: center;
+    }
+
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .social-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-soft);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+    }
+
+    .social-icon:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      background: var(--jungle-green);
+    }
+
+    .social-icon:hover svg {
+      fill: var(--white);
+    }
+
+    .social-icon svg {
+      width: 20px;
+      height: 20px;
+      fill: var(--text-body);
+      transition: fill var(--transition-fast);
+    }
+
+    /* ============================================
+       FOOTER
+       ============================================ */
+    .footer {
+      background: var(--earth-dark);
+      color: var(--text-light);
+      padding: 64px 0 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .footer-brand .nav-brand-text {
+      color: var(--white);
+      font-size: 1.2rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .footer-brand .nav-brand-text span {
+      color: var(--golden-accent);
+    }
+
+    .footer-brand p {
+      font-size: 0.88rem;
+      color: var(--text-light);
+      line-height: 1.7;
+      max-width: 300px;
+    }
+
+    .footer h5 {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 20px;
+    }
+
+    .footer-links a {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--text-light);
+      margin-bottom: 12px;
+      transition: color var(--transition-fast);
+    }
+
+    .footer-links a:hover {
+      color: var(--golden-accent);
+    }
+
+    .footer-contact p {
+      font-size: 0.88rem;
+      color: var(--text-light);
+      margin-bottom: 8px;
+    }
+
+    .footer-contact a {
+      color: var(--golden-accent);
+      transition: opacity var(--transition-fast);
+    }
+
+    .footer-contact a:hover {
+      opacity: 0.8;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .footer-social a {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--transition-fast);
+    }
+
+    .footer-social a:hover {
+      background: var(--terracotta);
+    }
+
+    .footer-social svg {
+      width: 16px;
+      height: 16px;
+      fill: rgba(255,255,255,0.7);
+    }
+
+    .footer-bottom {
+      padding: 24px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-bottom p {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.35);
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-bottom-links a {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.35);
+      transition: color var(--transition-fast);
+    }
+
+    .footer-bottom-links a:hover {
+      color: rgba(255,255,255,0.6);
+    }
+
+    @media (max-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    /* ============================================
+       RESPONSIVE SPACING
+       ============================================ */
+    @media (max-width: 768px) {
+      .section-pad {
+        padding: 60px 0;
+      }
+
+      .container {
+        padding: 0 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== Mobile Overlay ===================== -->
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="#" class="nav-brand">
+        <div class="nav-brand-icon">🐢</div>
+        <div class="nav-brand-text">Yatra <span>by Turtle Steps</span></div>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#journeys">Journeys</a>
+        <a href="#mood">Explore</a>
+        <a href="#youtube">Watch</a>
+        <a href="#join">Join</a>
+        <a href="https://youtube.com" target="_blank" class="nav-cta">Subscribe</a>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===================== HERO SECTION ===================== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg" role="img" aria-label="Cinematic view of Knuckles mountain range at sunrise"></div>
+
+    <div class="hero-content">
+      <p class="hero-tagline">Sri Lanka — Beyond the Guidebook</p>
+      <h1>Walk Slow.<br><em>Discover Deep.</em></h1>
+      <p class="hero-sub">Uncovering Sri Lanka's unseen stories — hidden trails, forgotten temples, coastal whispers, and the souls who call this island home.</p>
+      <div class="hero-buttons">
+        <a href="#youtube" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          Watch Latest Journey
+        </a>
+        <a href="#journeys" class="btn btn-outline">Explore Stories</a>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ===================== ABOUT SECTION ===================== -->
+  <section class="about section-pad" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image fade-in-left" role="img" aria-label="Fishermen on stilts in the south coast of Sri Lanka at golden hour">
+          <div class="about-image-label">Southern Coast, Sri Lanka</div>
+        </div>
+        <div class="about-text fade-in-right">
+          <span class="section-label">Our Philosophy</span>
+          <h2 class="section-title">This Isn't Tourism.<br>It's a Conversation.</h2>
+          <p>Yatra by Turtle Steps was born from a simple belief: the best stories are found off the beaten path. Not in hotel lobbies or guided buses — but on dirt roads, in quiet temples, and through conversations with people who have never met a tourist.</p>
+          <p>We travel slowly, listen deeply, and tell stories that honor the land and its people. Every journey is an act of respect, curiosity, and love for this extraordinary island.</p>
+
+          <div class="about-values">
+            <div class="about-value">
+              <div class="about-value-icon">🌿</div>
+              <h4>Slow & Mindful</h4>
+              <p>No rushing. Every step is intentional.</p>
+            </div>
+            <div class="about-value">
+              <div class="about-value-icon">🪷</div>
+              <h4>Cultural Respect</h4>
+              <p>We listen before we speak.</p>
+            </div>
+            <div class="about-value">
+              <div class="about-value-icon">🗺️</div>
+              <h4>Hidden Places</h4>
+              <p>Beyond the guidebook, beyond the map.</p>
+            </div>
+            <div class="about-value">
+              <div class="about-value-icon">🎬</div>
+              <h4>Real Stories</h4>
+              <p>Not highlights — honest journeys.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FEATURED JOURNEYS ===================== -->
+  <section class="journeys section-pad" id="journeys">
+    <div class="container">
+      <div class="journeys-header fade-in">
+        <span class="section-label">Featured Journeys</span>
+        <h2 class="section-title">Stories From the Trail</h2>
+        <p class="section-desc">Each journey is a chapter. A place, a person, a moment — preserved in film and told with care.</p>
+      </div>
+
+      <div class="journeys-grid">
+        <!-- Card 1 -->
+        <article class="journey-card fade-in">
+          <div class="journey-thumb">
+            <div class="journey-thumb-bg knuckles" role="img" aria-label="Misty sunrise over the Knuckles mountain range"></div>
+            <div class="journey-thumb-overlay"></div>
+            <span class="journey-tag">Hike</span>
+            <div class="journey-play"></div>
+          </div>
+          <div class="journey-info">
+            <h3 class="journey-location">Riverston Mist Trail</h3>
+            <p class="journey-desc">A dawn trek through clouds, where the Knuckles range reveals its ancient spine — silent, sacred, and endlessly vast.</p>
+            <a href="#" class="journey-link">Watch on YouTube <svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5v10z"/></svg></a>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="journey-card fade-in">
+          <div class="journey-thumb">
+            <div class="journey-thumb-bg temple" role="img" aria-label="Ancient forgotten temple in Monaragala at dusk"></div>
+            <div class="journey-thumb-overlay"></div>
+            <span class="journey-tag">Culture</span>
+            <div class="journey-play"></div>
+          </div>
+          <div class="journey-info">
+            <h3 class="journey-location">Forgotten Temple in Monaragala</h3>
+            <p class="journey-desc">Buried in jungle and memory, this temple holds stories that no guidebook has ever told. We sat with the monk who guards it alone.</p>
+            <a href="#" class="journey-link">Watch on YouTube <svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5v10z"/></svg></a>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="journey-card fade-in">
+          <div class="journey-thumb">
+            <div class="journey-thumb-bg sinharaja" role="img" aria-label="Hidden waterfall deep inside Sinharaja forest"></div>
+            <div class="journey-thumb-overlay"></div>
+            <span class="journey-tag">Jungle</span>
+            <div class="journey-play"></div>
+          </div>
+          <div class="journey-info">
+            <h3 class="journey-location">Hidden Waterfall in Sinharaja</h3>
+            <p class="journey-desc">Three hours through leech-laden trails to reach a waterfall that belongs to no map — only to the forest and its keepers.</p>
+            <a href="#" class="journey-link">Watch on YouTube <svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5v10z"/></svg></a>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="journey-card fade-in">
+          <div class="journey-thumb">
+            <div class="journey-thumb-bg coast" role="img" aria-label="Stilt fishermen on the southern coast at golden hour"></div>
+            <div class="journey-thumb-overlay"></div>
+            <span class="journey-tag">Coastal</span>
+            <div class="journey-play"></div>
+          </div>
+          <div class="journey-info">
+            <h3 class="journey-location">Stilt Fishermen of Ahangama</h3>
+            <p class="journey-desc">Before dawn, they climb their stilts and wait. This is not performance — it's a way of life passed down through generations.</p>
+            <a href="#" class="journey-link">Watch on YouTube <svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5v10z"/></svg></a>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article class="journey-card fade-in">
+          <div class="journey-thumb">
+            <div class="journey-thumb-bg tea" role="img" aria-label="Misty tea estate in the hill country"></div>
+            <div class="journey-thumb-overlay"></div>
+            <span class="journey-tag">Culture</span>
+            <div class="journey-play"></div>
+          </div>
+          <div class="journey-info">
+            <h3 class="journey-location">Tea Plucker's Dawn</h3>
+            <p class="journey-desc">In the misty heights of Haputale, women walk miles before sunrise to pick the tea the world drinks — a story of resilience.</p>
+            <a href="#" class="journey-link">Watch on YouTube <svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5v10z"/></svg></a>
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article class="journey-card fade-in">
+          <div class="journey-thumb">
+            <div class="journey-thumb-bg rural" role="img" aria-label="Rural dirt road adventure through Sri Lankan countryside"></div>
+            <div class="journey-thumb-overlay"></div>
+            <span class="journey-tag">Hike</span>
+            <div class="journey-play"></div>
+          </div>
+          <div class="journey-info">
+            <h3 class="journey-location">The Road Without a Name</h3>
+            <p class="journey-desc">An unmarked village road in Uva Province led us to a family, a meal, and a story we'll carry forever.</p>
+            <a href="#" class="journey-link">Watch on YouTube <svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5v10z"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== EXPLORE BY MOOD ===================== -->
+  <section class="mood section-pad" id="mood">
+    <div class="container">
+      <div class="mood-header fade-in">
+        <span class="section-label">Choose Your Path</span>
+        <h2 class="section-title">Explore Sri Lanka by Mood</h2>
+        <p class="section-desc">Every traveler carries a different longing. Where does yours lead?</p>
+      </div>
+
+      <div class="mood-scroll">
+        <div class="mood-card fade-in">
+          <div class="mood-card-bg mountain"></div>
+          <div class="mood-card-content">
+            <div class="mood-card-icon">⛰️</div>
+            <h4>Mountain Trails</h4>
+            <p>Mist, silence, altitude</p>
+          </div>
+        </div>
+
+        <div class="mood-card fade-in">
+          <div class="mood-card-bg waterfall"></div>
+          <div class="mood-card-content">
+            <div class="mood-card-icon">💧</div>
+            <h4>Hidden Waterfalls</h4>
+            <p>Where the jungle weeps</p>
+          </div>
+        </div>
+
+        <div class="mood-card fade-in">
+          <div class="mood-card-bg coastal"></div>
+          <div class="mood-card-content">
+            <div class="mood-card-icon">🌊</div>
+            <h4>Coastal Stories</h4>
+            <p>Salt, wind, and memory</p>
+          </div>
+        </div>
+
+        <div class="mood-card fade-in">
+          <div class="mood-card-bg village"></div>
+          <div class="mood-card-content">
+            <div class="mood-card-icon">🏡</div>
+            <h4>Village Life</h4>
+            <p>The heart of the island</p>
+          </div>
+        </div>
+
+        <div class="mood-card fade-in">
+          <div class="mood-card-bg sacred"></div>
+          <div class="mood-card-content">
+            <div class="mood-card-icon">🪷</div>
+            <h4>Sacred & Spiritual</h4>
+            <p>Temples, rituals, reverence</p>
+          </div>
+        </div>
+
+        <div class="mood-card fade-in">
+          <div class="mood-card-bg roads"></div>
+          <div class="mood-card-content">
+            <div class="mood-card-icon">🛤️</div>
+            <h4>Forgotten Roads</h4>
+            <p>Where the map ends</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CINEMATIC QUOTE ===================== -->
+  <section class="quote-section">
+    <div class="quote-bg" role="img" aria-label="Dense jungle canopy with golden light filtering through"></div>
+    <div class="quote-content fade-in">
+      <div class="quote-mark">"</div>
+      <p class="quote-text">Some journeys are not about distance. They are about depth.</p>
+      <p class="quote-author">— Yatra by Turtle Steps</p>
+    </div>
+  </section>
+
+  <!-- ===================== YOUTUBE SECTION ===================== -->
+  <section class="youtube section-pad" id="youtube">
+    <div class="container">
+      <div class="youtube-header fade-in">
+        <span class="section-label">Watch on YouTube</span>
+        <h2 class="section-title">Latest from the Journey</h2>
+        <p class="section-desc">Every video is a slow walk through a place most will never see. Sit with us. Watch. Feel.</p>
+      </div>
+
+      <div class="youtube-grid">
+        <div class="youtube-card fade-in">
+          <div class="youtube-embed yt1">
+            <div class="youtube-placeholder">
+              <div class="yt-play-btn"></div>
+              <span>Video Placeholder</span>
+            </div>
+          </div>
+          <div class="youtube-info">
+            <h4>Dawn on Knuckles Ridge</h4>
+            <p>12 min · Hiking · Central Highlands</p>
+          </div>
+        </div>
+
+        <div class="youtube-card fade-in">
+          <div class="youtube-embed yt2">
+            <div class="youtube-placeholder">
+              <div class="yt-play-btn"></div>
+              <span>Video Placeholder</span>
+            </div>
+          </div>
+          <div class="youtube-info">
+            <h4>Last Fisherman of Mirissa</h4>
+            <p>18 min · Coastal · Southern Province</p>
+          </div>
+        </div>
+
+        <div class="youtube-card fade-in">
+          <div class="youtube-embed yt3">
+            <div class="youtube-placeholder">
+              <div class="yt-play-btn"></div>
+              <span>Video Placeholder</span>
+            </div>
+          </div>
+          <div class="youtube-info">
+            <h4>The Monk Who Stayed</h4>
+            <p>22 min · Culture · Monaragala</p>
+          </div>
+        </div>
+
+        <div class="youtube-card fade-in">
+          <div class="youtube-embed yt4">
+            <div class="youtube-placeholder">
+              <div class="yt-play-btn"></div>
+              <span>Video Placeholder</span>
+            </div>
+          </div>
+          <div class="youtube-info">
+            <h4>Sinharaja After Rain</h4>
+            <p>15 min · Jungle · Sabaragamuwa</p>
+          </div>
+        </div>
+
+        <div class="youtube-card fade-in">
+          <div class="youtube-embed yt5">
+            <div class="youtube-placeholder">
+              <div class="yt-play-btn"></div>
+              <span>Video Placeholder</span>
+            </div>
+          </div>
+          <div class="youtube-info">
+            <h4>Prayer at Kataragama</h4>
+            <p>20 min · Sacred · Uva Province</p>
+          </div>
+        </div>
+
+        <div class="youtube-card fade-in">
+          <div class="youtube-embed yt6">
+            <div class="youtube-placeholder">
+              <div class="yt-play-btn"></div>
+              <span>Video Placeholder</span>
+            </div>
+          </div>
+          <div class="youtube-info">
+            <h4>Village Without a Map</h4>
+            <p>25 min · Village Life · North Central</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== JOIN THE JOURNEY ===================== -->
+  <section class="join section-pad" id="join">
+    <div class="container">
+      <div class="join-inner fade-in">
+        <span class="section-label">Stay Connected</span>
+        <h2 class="section-title">Join the Journey</h2>
+        <p class="section-desc">No spam. Just quiet updates when a new story is born — a trail found, a village visited, a moment preserved.</p>
+        <form class="join-form" onsubmit="event.preventDefault();">
+          <input type="email" placeholder="Your email address" aria-label="Email address" />
+          <button type="submit">Join</button>
+        </form>
+        <p class="join-note">We respect your inbox. Unsubscribe anytime.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== COMMUNITY / SOCIAL ===================== -->
+  <section class="community section-pad" id="community">
+    <div class="container fade-in">
+      <span class="section-label">Community</span>
+      <h2 class="section-title">Share Your Story</h2>
+      <p class="section-desc">Traveled somewhere that moved you? Found a hidden corner of Sri Lanka? Share it with our growing community of mindful travelers.</p>
+      <div class="social-icons">
+        <!-- YouTube -->
+        <a href="#" class="social-icon" aria-label="YouTube">
+          <svg viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0C.488 3.45.029 5.804 0 12c.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0C23.512 20.55 23.971 18.196 24 12c-.029-6.185-.484-8.549-4.385-8.816zM9 16V8l8 3.993L9 16z"/></svg>
+        </a>
+        <!-- Instagram -->
+        <a href="#" class="social-icon" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+        <!-- Facebook -->
+        <a href="#" class="social-icon" aria-label="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <!-- TikTok -->
+        <a href="#" class="social-icon" aria-label="TikTok">
+          <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="nav-brand-text">Yatra <span>by Turtle Steps</span></span>
+          <p>Slow, mindful travel storytelling from the heart of Sri Lanka. We walk where others rush. We listen where others pass by.</p>
+        </div>
+
+        <div>
+          <h5>Explore</h5>
+          <div class="footer-links">
+            <a href="#hero">Home</a>
+            <a href="#journeys">Journeys</a>
+            <a href="#about">About</a>
+            <a href="#mood">Explore</a>
+          </div>
+        </div>
+
+        <div>
+          <h5>Connect</h5>
+          <div class="footer-links">
+            <a href="#">YouTube</a>
+            <a href="#">Instagram</a>
+            <a href="#">Facebook</a>
+            <a href="#join">Newsletter</a>
+          </div>
+        </div>
+
+        <div>
+          <h5>Get in Touch</h5>
+          <div class="footer-contact">
+            <p>For collaborations, stories, and slow conversations:</p>
+            <a href="mailto:hello@yatrabyturtlesteps.com">hello@yatrabyturtlesteps.com</a>
+            <div class="footer-social">
+              <a href="#" aria-label="YouTube">
+                <svg viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0C.488 3.45.029 5.804 0 12c.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0C23.512 20.55 23.971 18.196 24 12c-.029-6.185-.484-8.549-4.385-8.816zM9 16V8l8 3.993L9 16z"/></svg>
+              </a>
+              <a href="#" aria-label="Instagram">
+                <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+              </a>
+              <a href="#" aria-label="TikTok">
+                <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; Yatra by Turtle Steps &mdash; Journey Slow</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== JAVASCRIPT ===================== -->
+  <script>
+    /* ============================================
+       Navbar — Scroll effect & mobile toggle
+       ============================================ */
+    (function () {
+      const navbar = document.getElementById('navbar');
+      const hamburger = document.getElementById('hamburger');
+      const navLinks = document.getElementById('navLinks');
+      const overlay = document.getElementById('mobileOverlay');
+      const navAnchors = navLinks.querySelectorAll('a');
+
+      // Sticky glassmorphism on scroll
+      function handleScroll() {
+        if (window.scrollY > 60) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+      }
+
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll();
+
+      // Mobile menu toggle
+      function toggleMenu() {
+        hamburger.classList.toggle('active');
+        navLinks.classList.toggle('open');
+        overlay.classList.toggle('active');
+        document.body.style.overflow = navLinks.classList.contains('open') ? 'hidden' : '';
+      }
+
+      function closeMenu() {
+        hamburger.classList.remove('active');
+        navLinks.classList.remove('open');
+        overlay.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+
+      hamburger.addEventListener('click', toggleMenu);
+      overlay.addEventListener('click', closeMenu);
+
+      navAnchors.forEach(function (link) {
+        link.addEventListener('click', closeMenu);
+      });
+    })();
+
+    /* ============================================
+       Scroll-triggered fade-in animations
+       ============================================ */
+    (function () {
+      var animEls = document.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right');
+
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, {
+          threshold: 0.15,
+          rootMargin: '0px 0px -40px 0px'
+        });
+
+        animEls.forEach(function (el) {
+          observer.observe(el);
+        });
+      } else {
+        // Fallback: show everything
+        animEls.forEach(function (el) {
+          el.classList.add('visible');
+        });
+      }
+    })();
+
+    /* ============================================
+       Parallax-lite hero background
+       ============================================ */
+    (function () {
+      var heroBg = document.querySelector('.hero-bg');
+      if (!heroBg) return;
+
+      var ticking = false;
+
+      window.addEventListener('scroll', function () {
+        if (!ticking) {
+          window.requestAnimationFrame(function () {
+            var scrolled = window.scrollY;
+            if (scrolled < window.innerHeight) {
+              heroBg.style.transform = 'scale(' + (1 + scrolled * 0.0001) + ') translateY(' + (scrolled * 0.3) + 'px)';
+            }
+            ticking = false;
+          });
+          ticking = true;
+        }
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>
